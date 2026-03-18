@@ -1,0 +1,39 @@
+[
+  { "id": "practice1_l1", "title": "Practice 1 · Lecture 1", "file": "texts/Practice1_lecture1.txt" },
+  { "id": "practice1_l2", "title": "Practice 1 · Lecture 2", "file": "texts/Practice1_lecture2.txt" },
+
+  { "id": "practice2_l1", "title": "Practice 2 · Lecture 1", "file": "texts/Practice2_lecture1.txt" },
+  { "id": "practice2_l2", "title": "Practice 2 · Lecture 2", "file": "texts/Practice2_lecture2.txt" },
+
+  { "id": "practice3_l1", "title": "Practice 3 · Lecture 1", "file": "texts/Practice3_lecture1.txt" },
+  { "id": "practice3_l2", "title": "Practice 3 · Lecture 2", "file": "texts/Practice3_lecture2.txt" },
+
+  { "id": "practice4_l1", "title": "Practice 4 · Lecture 1", "file": "texts/Practice4_lecture1.txt" },
+  { "id": "practice4_l2", "title": "Practice 4 · Lecture 2", "file": "texts/Practice4_lecture2.txt" },
+
+  { "id": "tpo1_l1", "title": "TPO 1 · Lecture 1", "file": "texts/TPO1.lecture1.txt" },
+  { "id": "tpo1_l2", "title": "TPO 1 · Lecture 2", "file": "texts/TPO1.lecture2.txt" },
+  { "id": "tpo1_l3", "title": "TPO 1 · Lecture 3", "file": "texts/TPO1.lecture3.txt" },
+
+  { "id": "tpo2_l1", "title": "TPO 2 · Lecture 1", "file": "texts/TPO2.lecture1.txt" },
+  { "id": "tpo2_l2", "title": "TPO 2 · Lecture 2", "file": "texts/TPO2.lecture2.txt" },
+  { "id": "tpo2_l3", "title": "TPO 2 · Lecture 3", "file": "texts/TPO2.lecture3.txt" },
+
+  { "id": "tpo3_l1", "title": "TPO 3 · Lecture 1", "file": "texts/TPO3.lecture1.txt" },
+  { "id": "tpo3_l2", "title": "TPO 3 · Lecture 2", "file": "texts/TPO3.lecture2.txt" },
+  { "id": "tpo3_l3", "title": "TPO 3 · Lecture 3", "file": "texts/TPO3.lecture3.txt" },
+
+  { "id": "tpo4_l1", "title": "TPO 4 · Lecture 1", "file": "texts/TPO4.lecture1.txt" },
+  { "id": "tpo4_l2", "title": "TPO 4 · Lecture 2", "file": "texts/TPO4.lecture2.txt" },
+  { "id": "tpo4_l3", "title": "TPO 4 · Lecture 3", "file": "texts/TPO4.lecture3.txt" },
+
+  { "id": "tpo5_l1", "title": "TPO 5 · Lecture 1", "file": "texts/TPO5.lecture1.txt" },
+  { "id": "tpo5_l2", "title": "TPO 5 · Lecture 2", "file": "texts/TPO5.lecture2.txt" },
+  { "id": "tpo5_l3", "title": "TPO 5 · Lecture 3", "file": "texts/TPO5.lecture3.txt" },
+  { "id": "tpo5_l4", "title": "TPO 5 · Lecture 4", "file": "texts/TPO5.lecture4.txt" },
+
+  { "id": "tpo6_l1", "title": "TPO 6 · Lecture 1", "file": "texts/TPO6.lecture1.txt" },
+  { "id": "tpo6_l2", "title": "TPO 6 · Lecture 2", "file": "texts/TPO6.lecture2.txt" },
+  { "id": "tpo6_l3", "title": "TPO 6 · Lecture 3", "file": "texts/TPO6.lecture3.txt" },
+  { "id": "tpo6_l4", "title": "TPO 6 · Lecture 4", "file": "texts/TPO6.lecture4.txt" }
+]

@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TOEFL 逐句精听</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --line: rgba(255,255,255,0.08);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --shadow: 0 18px 50px rgba(0,0,0,0.28);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: linear-gradient(180deg, #0b1022 0%, #111827 100%);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px 36px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      background: rgba(17,24,39,0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar {
+      padding: 18px 18px 16px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .title-wrap h1 {
+      font-size: 1.08rem;
+      margin: 0 0 6px 0;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.15);
+      color: #bae6fd;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      border: 1px solid rgba(56,189,248,0.28);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      transition: width 0.2s ease;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .main-card {
+      padding: 18px;
+    }
+
+    .sentence-card {
+      background: linear-gradient(180deg, rgba(31,41,55,0.98), rgba(17,24,39,1));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .sentence-label {
+      color: #7dd3fc;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .current-english, .current-chinese {
+      margin: 0;
+      line-height: 1.7;
+      word-break: break-word;
+    }
+
+    .current-english {
+      font-size: 1.1rem;
+      min-height: 68px;
+    }
+
+    .current-chinese {
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      min-height: 40px;
+      margin-top: 12px;
+    }
+
+    .hidden-text {
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .primary-play {
+      width: 100%;
+      border: none;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin: 16px 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #082f49;
+      background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+      box-shadow: 0 12px 30px rgba(56,189,248,0.25);
+      cursor: pointer;
+    }
+
+    .row-3, .row-2 {
+      display: grid;
+      gap: 10px;
+    }
+
+    .row-3 { grid-template-columns: repeat(3, 1fr); }
+    .row-2 { grid-template-columns: repeat(2, 1fr); margin-top: 10px; }
+
+    .btn, .select-box {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 14px 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      cursor: pointer;
+    }
+
+    .select-box {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      outline: none;
+      color: var(--text);
+      background-color: rgba(255,255,255,0.04);
+    }
+
+    .select-box option {
+      color: #000000;
+      background: #ffffff;
+    }
+
+    .btn.secondary { color: #dbeafe; }
+    .btn.small { padding: 12px; font-size: 0.9rem; }
+
+    .btn.active {
+      background: rgba(34,197,94,0.16);
+      border-color: rgba(34,197,94,0.35);
+      color: #bbf7d0;
+    }
+
+    .btn.warn {
+      background: rgba(245,158,11,0.12);
+      border-color: rgba(245,158,11,0.28);
+      color: #fde68a;
+    }
+
+    .btn.info {
+      background: rgba(56,189,248,0.12);
+      border-color: rgba(56,189,248,0.28);
+      color: #bae6fd;
+    }
+
+    .btn:disabled,
+    .select-box:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .section {
+      padding: 16px 18px;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .upload-box {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .helper {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .drawer {
+      padding: 8px 18px 18px;
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      max-height: 360px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .list-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      border-radius: 18px;
+      padding: 12px 14px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .list-item.current {
+      border-color: rgba(56,189,248,0.38);
+      background: rgba(56,189,248,0.1);
+    }
+
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .list-preview {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .status {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.8rem;
+      padding-bottom: 6px;
+    }
+
+    code {
+      background: rgba(255,255,255,0.06);
+      padding: 2px 6px;
+      border-radius: 8px;
+      color: #cbd5e1;
+    }
+
+    @media (min-width: 700px) {
+      body { padding-top: 28px; }
+      .app { max-width: 620px; }
+      .current-english { font-size: 1.18rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="panel topbar">
+      <div class="title-row">
+        <div class="title-wrap">
+          <h1 id="materialTitle">TOEFL 逐句精听</h1>
+          <div class="subtitle">内置资料库 · 自动分句 · 英文朗读 · 中文翻译</div>
+        </div>
+        <div class="pill" id="sentenceCounter">Sentence 0 / 0</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stats-row">
+        <span id="favoriteCount">收藏 0 句</span>
+        <span id="speedLabel">速度 1.0x</span>
+      </div>
+    </section>
+
+    <section class="panel section">
+      <h2>选择材料</h2>
+      <div class="upload-box">
+        <div class="field">
+          <label for="materialSelect">从资料库中选择一篇文本</label>
+          <select id="materialSelect" class="select-box">
+            <option>加载中...</option>
+          </select>
+        </div>
+        <div class="helper">
+          网页会通过 <code>materials.json</code> 读取你放在 <code>texts/</code> 文件夹里的所有文本。
+        </div>
+      </div>
+    </section>
+
+    <section class="panel main-card">
+      <div class="sentence-card">
+        <div class="sentence-label" id="sentenceLabel">请先选择材料</div>
+
+        <p class="current-english" id="englishText">
+          <span class="hidden-text">··· 选择材料后，这里显示当前英文句子 ···</span>
+        </p>
+
+        <p class="current-chinese" id="chineseText">
+          <span class="hidden-text">··· 点击“生成中文翻译”后显示中文 ···</span>
+        </p>
+
+        <button class="primary-play" id="playBtn">▶ 播放本句</button>
+
+        <div class="row-3">
+          <button class="btn" id="prevBtn">← 上一句</button>
+          <button class="btn secondary" id="replayBtn">↺ 重播</button>
+          <button class="btn" id="nextBtn">下一句 →</button>
+        </div>
+
+        <div class="row-2">
+          <button class="btn small" id="toggleEnglishBtn">隐藏英文</button>
+          <button class="btn small" id="toggleChineseBtn">显示中文</button>
+          <button class="btn small" id="favoriteBtn">☆ 收藏难句</button>
+          <button class="btn small" id="speedBtn">速度 1.0x</button>
+          <button class="btn small info" id="translateBtn">生成中文翻译</button>
+          <button class="btn small info" id="playAllBtn">▶ 播放全文</button>
+          <button class="btn small info" id="resumeBtn">⏵ 继续朗读</button>
+          <button class="btn small" id="stopBtn">■ 停止朗读</button>
+        </div>
+
+        <div class="status" id="statusText">状态：等待读取 materials.json。</div>
+      </div>
+    </section>
+
+    <section class="panel drawer">
+      <div class="toggle-row">
+        <button class="btn small active" id="showAllBtn">全部句子</button>
+        <button class="btn small" id="showFavoritesBtn">只看收藏</button>
+      </div>
+      <div class="list" id="sentenceList"></div>
+    </section>
+
+    <div class="footer-note">本地测试请用 http.server，部署可用 Vercel / Netlify / GitHub Pages</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "toefl_library_trainer_state_v4";
+    const SPEEDS = [0.8, 1.0, 1.2];
+
+    const materialTitle = document.getElementById("materialTitle");
+    const sentenceCounter = document.getElementById("sentenceCounter");
+    const sentenceLabel = document.getElementById("sentenceLabel");
+    const englishText = document.getElementById("englishText");
+    const chineseText = document.getElementById("chineseText");
+    const progressFill = document.getElementById("progressFill");
+    const favoriteCount = document.getElementById("favoriteCount");
+    const speedLabel = document.getElementById("speedLabel");
+    const sentenceList = document.getElementById("sentenceList");
+    const statusText = document.getElementById("statusText");
+    const materialSelect = document.getElementById("materialSelect");
+
+    const playBtn = document.getElementById("playBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const toggleEnglishBtn = document.getElementById("toggleEnglishBtn");
+    const toggleChineseBtn = document.getElementById("toggleChineseBtn");
+    const favoriteBtn = document.getElementById("favoriteBtn");
+    const speedBtn = document.getElementById("speedBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const translateBtn = document.getElementById("translateBtn");
+    const playAllBtn = document.getElementById("playAllBtn");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const showAllBtn = document.getElementById("showAllBtn");
+    const showFavoritesBtn = document.getElementById("showFavoritesBtn");
+
+    let materials = [];
+    let currentMaterialId = "";
+    let data = {
+      title: "",
+      segments: []
+    };
+
+    let currentIndex = 0;
+    let showEnglish = true;
+    let showChinese = false;
+    let speedIndex = 1;
+    let listMode = "all";
+    let favorites = [];
+    let selectedVoice = null;
+    let isTranslating = false;
+    let isPlayingAll = false;
+    let currentUtterance = null;
+    let lastPlayMode = "single";
+    let wasStoppedManually = false;
+
+    function splitTextIntoSentences(text) {
+      const cleaned = text
+        .replace(/\r/g, " ")
+        .replace(/\n+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (!cleaned) return [];
+
+      const parts = cleaned
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (parts.length) return parts;
+      return cleaned.split(/\n+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function textToSegments(text) {
+      const sentences = splitTextIntoSentences(text);
+      return sentences.map((s, i) => ({
+        id: i + 1,
+        text: s,
+        translation: ""
+      }));
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function loadVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      selectedVoice =
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+        voices[0] ||
+        null;
+    }
+
+    function speakSentence(text, rate = 1.0, onEnd = null) {
+      if (!("speechSynthesis" in window)) {
+        alert("当前浏览器不支持语音朗读。建议使用 Chrome 或 Safari。");
+        return;
+      }
+
+      stopSpeaking(false, false);
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      currentUtterance = utterance;
+      wasStoppedManually = false;
+
+      utterance.rate = rate;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+      utterance.lang = selectedVoice?.lang || "en-US";
+      if (selectedVoice) utterance.voice = selectedVoice;
+
+      utterance.onstart = () => {
+        statusText.textContent = isPlayingAll
+          ? `状态：正在播放全文（Sentence ${currentIndex + 1} / ${data.segments.length}）`
+          : `状态：正在朗读 Sentence ${currentIndex + 1}`;
+        updateButtons();
+      };
+
+      utterance.onend = () => {
+        currentUtterance = null;
+        if (wasStoppedManually) {
+          updateButtons();
+          return;
+        }
+        if (typeof onEnd === "function") {
+          onEnd();
+        } else {
+          statusText.textContent = `状态：已完成 Sentence ${currentIndex + 1}`;
+          updateButtons();
+        }
+      };
+
+      utterance.onerror = () => {
+        currentUtterance = null;
+        isPlayingAll = false;
+        statusText.textContent = "状态：朗读失败，请换浏览器或刷新重试。";
+        updateButtons();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeaking(resetPlayAll = true, markManualStop = true) {
+      if (markManualStop) {
+        wasStoppedManually = true;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      currentUtterance = null;
+      if (resetPlayAll) {
+        isPlayingAll = false;
+      }
+      updateButtons();
+    }
+
+    function stopAllPlayback(markManualStop = true) {
+      isPlayingAll = false;
+      stopSpeaking(false, markManualStop);
+      if (markManualStop) {
+        statusText.textContent = "状态：已停止朗读。";
+      }
+      updateButtons();
+    }
+
+    async function translateText(text) {
+      const url =
+        "https://api.mymemory.translated.net/get?q=" +
+        encodeURIComponent(text) +
+        "&langpair=en|zh-CN";
+
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Translation request failed");
+
+      const result = await res.json();
+      return result?.responseData?.translatedText || "";
+    }
+
+    async function translateAllSegments() {
+      if (!data.segments.length) {
+        alert("请先选择一篇材料。");
+        return;
+      }
+      if (isTranslating) return;
+
+      isTranslating = true;
+      translateBtn.disabled = true;
+      statusText.textContent = "状态：正在生成中文翻译，请稍等...";
+
+      try {
+        for (let i = 0; i < data.segments.length; i++) {
+          const seg = data.segments[i];
+          if (!seg.translation || !seg.translation.trim()) {
+            statusText.textContent = `状态：正在翻译第 ${i + 1} / ${data.segments.length} 句...`;
+            seg.translation = await translateText(seg.text);
+            updateView();
+          }
+        }
+        showChinese = true;
+        statusText.textContent = "状态：中文翻译已生成完成。";
+        updateView();
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "状态：翻译失败，可能是网络或接口限制。";
+        alert("翻译失败，请稍后重试，或检查网络。");
+      } finally {
+        isTranslating = false;
+        translateBtn.disabled = false;
+      }
+    }
+
+    function updateButtons() {
+      toggleEnglishBtn.textContent = showEnglish ? "隐藏英文" : "显示英文";
+      toggleChineseBtn.textContent = showChinese ? "隐藏中文" : "显示中文";
+
+      toggleEnglishBtn.classList.toggle("active", showEnglish);
+      toggleChineseBtn.classList.toggle("active", showChinese);
+
+      favoriteBtn.classList.toggle("warn", favorites.includes(currentIndex));
+      favoriteBtn.textContent = favorites.includes(currentIndex) ? "★ 已收藏" : "☆ 收藏难句";
+
+      speedBtn.textContent = `速度 ${SPEEDS[speedIndex].toFixed(1)}x`;
+      speedLabel.textContent = `速度 ${SPEEDS[speedIndex].toFixed(1)}x`;
+
+      showAllBtn.classList.toggle("active", listMode === "all");
+      showFavoritesBtn.classList.toggle("active", listMode === "favorites");
+
+      const empty = !data.segments.length;
+      playBtn.disabled = empty;
+      replayBtn.disabled = empty;
+      prevBtn.disabled = empty || currentIndex === 0;
+      nextBtn.disabled = empty || currentIndex === data.segments.length - 1;
+      favoriteBtn.disabled = empty;
+      stopBtn.disabled = empty;
+      toggleEnglishBtn.disabled = empty;
+      toggleChineseBtn.disabled = empty;
+      translateBtn.disabled = empty || isTranslating;
+      playAllBtn.disabled = empty || isPlayingAll;
+      playAllBtn.textContent = isPlayingAll ? "▶ 播放中..." : "▶ 播放全文";
+      playAllBtn.classList.toggle("active", isPlayingAll);
+      resumeBtn.disabled = empty || currentUtterance !== null || !wasStoppedManually;
+    }
+
+    function updateView() {
+      const total = data.segments.length;
+      const seg = data.segments[currentIndex];
+
+      materialTitle.textContent = data.title || "TOEFL 逐句精听";
+      sentenceCounter.textContent = total ? `Sentence ${currentIndex + 1} / ${total}` : "Sentence 0 / 0";
+      progressFill.style.width = total ? `${((currentIndex + 1) / total) * 100}%` : "0%";
+      favoriteCount.textContent = `收藏 ${favorites.length} 句`;
+
+      if (!seg) {
+        sentenceLabel.textContent = "请先选择材料";
+        englishText.innerHTML = '<span class="hidden-text">··· 选择材料后，这里显示当前英文句子 ···</span>';
+        chineseText.innerHTML = '<span class="hidden-text">··· 点击“生成中文翻译”后显示中文 ···</span>';
+      } else {
+        sentenceLabel.textContent = `Sentence ${currentIndex + 1}`;
+
+        englishText.innerHTML = showEnglish
+          ? escapeHtml(seg.text || "")
+          : '<span class="hidden-text">··· 点击“显示英文”后查看原文 ···</span>';
+
+        if (showChinese) {
+          chineseText.innerHTML = seg.translation
+            ? escapeHtml(seg.translation)
+            : '<span class="hidden-text">··· 这句还没有中文翻译 ···</span>';
+        } else {
+          chineseText.innerHTML = '<span class="hidden-text">··· 点击“显示中文”后查看翻译 ···</span>';
+        }
+      }
+
+      updateButtons();
+      renderList();
+      saveCurrentState();
+    }
+
+    function renderList() {
+      const source = data.segments.map((seg, index) => ({ ...seg, index }));
+      const rows = listMode === "favorites"
+        ? source.filter(item => favorites.includes(item.index))
+        : source;
+
+      sentenceList.innerHTML = rows.length
+        ? rows.map(item => `
+          <button class="list-item ${item.index === currentIndex ? "current" : ""}" data-index="${item.index}">
+            <div class="list-head">
+              <strong>Sentence ${item.index + 1}</strong>
+              <span>${favorites.includes(item.index) ? "★ 收藏" : ""}</span>
+            </div>
+            <div class="list-preview">${escapeHtml(item.text || "(empty)")}</div>
+          </button>
+        `).join("")
+        : '<div class="helper">这里还没有句子。</div>';
+
+      sentenceList.querySelectorAll("[data-index]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentIndex = Number(btn.dataset.index);
+          stopAllPlayback(false);
+          wasStoppedManually = false;
+          updateView();
+        });
+      });
+    }
+
+    function resetForNewMaterial(title, segments) {
+      stopAllPlayback(false);
+      wasStoppedManually = false;
+      data = { title, segments };
+      currentIndex = 0;
+      favorites = [];
+      showEnglish = true;
+      showChinese = false;
+      statusText.textContent = `状态：已载入 ${segments.length} 句。`;
+      updateView();
+    }
+
+    async function loadMaterials() {
+      try {
+        statusText.textContent = "状态：正在读取 materials.json ...";
+        const res = await fetch("materials.json");
+        if (!res.ok) throw new Error("Failed to load materials.json");
+
+        materials = await res.json();
+
+        if (!Array.isArray(materials) || !materials.length) {
+          throw new Error("materials.json is empty");
+        }
+
+        renderMaterialOptions();
+        statusText.textContent = "状态：资料目录读取成功。";
+
+        const saved = loadSavedState();
+        if (saved && currentMaterialId) {
+          const foundIndex = materials.findIndex(m => m.id === currentMaterialId);
+          if (foundIndex >= 0) {
+            materialSelect.value = String(foundIndex);
+            await loadMaterialByIndex(foundIndex, true);
+            return;
+          }
+        }
+
+        materialSelect.value = "0";
+        await loadMaterialByIndex(0, false);
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "状态：读取 materials.json 失败。";
+        alert("无法读取 materials.json。请确认 index.html、materials.json、texts 文件夹在同一级目录。");
+      }
+    }
+
+    function renderMaterialOptions() {
+      materialSelect.innerHTML = materials.map((m, i) =>
+        `<option value="${i}">${m.title}</option>`
+      ).join("");
+    }
+
+    async function loadMaterialByIndex(index, restoreState = false) {
+      try {
+        const m = materials[index];
+        if (!m) return;
+
+        statusText.textContent = `状态：正在载入 ${m.title} ...`;
+        const res = await fetch(m.file);
+        if (!res.ok) throw new Error(`Failed to load ${m.file}`);
+
+        const text = await res.text();
+        const segments = textToSegments(text);
+
+        if (!segments.length) {
+          throw new Error(`No valid sentences in ${m.file}`);
+        }
+
+        currentMaterialId = m.id;
+        resetForNewMaterial(m.title, segments);
+
+        if (restoreState) {
+          restoreStateForCurrentMaterial();
+        }
+
+        statusText.textContent = `状态：已载入 ${m.title}，共 ${segments.length} 句。`;
+        updateView();
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "状态：读取文本失败。";
+        alert("读取文本失败，请检查 materials.json 里的文件名是否和 texts 文件夹中的文件名完全一致。");
+      }
+    }
+
+    function playCurrentSegment() {
+      const seg = data.segments[currentIndex];
+      if (!seg) {
+        alert("请先选择一篇材料。");
+        return;
+      }
+      isPlayingAll = false;
+      lastPlayMode = "single";
+      wasStoppedManually = false;
+      speakSentence(seg.text, SPEEDS[speedIndex]);
+    }
+
+    function playAllFromCurrent() {
+      if (!data.segments.length) {
+        alert("请先选择一篇材料。");
+        return;
+      }
+
+      isPlayingAll = true;
+      lastPlayMode = "all";
+      wasStoppedManually = false;
+      updateButtons();
+
+      const playNext = () => {
+        if (!isPlayingAll) return;
+
+        if (currentIndex >= data.segments.length) {
+          isPlayingAll = false;
+          currentIndex = data.segments.length - 1;
+          statusText.textContent = "状态：全文播放完成。";
+          updateView();
+          return;
+        }
+
+        updateView();
+
+        const seg = data.segments[currentIndex];
+        speakSentence(seg.text, SPEEDS[speedIndex], () => {
+          if (!isPlayingAll) return;
+
+          if (currentIndex < data.segments.length - 1) {
+            currentIndex += 1;
+            playNext();
+          } else {
+            isPlayingAll = false;
+            statusText.textContent = "状态：全文播放完成。";
+            updateView();
+          }
+        });
+      };
+
+      playNext();
+    }
+
+    function resumePlayback() {
+      if (!data.segments.length) {
+        alert("请先选择一篇材料。");
+        return;
+      }
+
+      if (!wasStoppedManually) {
+        statusText.textContent = "状态：当前没有可继续的朗读。";
+        updateButtons();
+        return;
+      }
+
+      if (lastPlayMode === "all") {
+        playAllFromCurrent();
+      } else {
+        playCurrentSegment();
+      }
+    }
+
+    function toggleFavorite() {
+      if (!data.segments.length) return;
+      if (favorites.includes(currentIndex)) {
+        favorites = favorites.filter(i => i !== currentIndex);
+      } else {
+        favorites = [...favorites, currentIndex].sort((a, b) => a - b);
+      }
+      updateView();
+    }
+
+    function saveCurrentState() {
+      if (!currentMaterialId) return;
+
+      const payload = {
+        currentMaterialId,
+        materialStates: {
+          [currentMaterialId]: {
+            currentIndex,
+            showEnglish,
+            showChinese,
+            speedIndex,
+            listMode,
+            favorites,
+            segments: data.segments
+          }
+        }
+      };
+
+      const existing = localStorage.getItem(STORAGE_KEY);
+      if (existing) {
+        try {
+          const parsed = JSON.parse(existing);
+          payload.materialStates = {
+            ...(parsed.materialStates || {}),
+            [currentMaterialId]: {
+              currentIndex,
+              showEnglish,
+              showChinese,
+              speedIndex,
+              listMode,
+              favorites,
+              segments: data.segments
+            }
+          };
+        } catch {}
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        currentMaterialId = parsed.currentMaterialId || "";
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function restoreStateForCurrentMaterial() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const state = parsed.materialStates?.[currentMaterialId];
+        if (!state) return;
+
+        if (Array.isArray(state.segments) && state.segments.length === data.segments.length) {
+          data.segments = state.segments;
+        }
+
+        currentIndex = Math.min(state.currentIndex || 0, Math.max(0, data.segments.length - 1));
+        showEnglish = state.showEnglish !== false;
+        showChinese = !!state.showChinese;
+        speedIndex = typeof state.speedIndex === "number" ? state.speedIndex : 1;
+        listMode = state.listMode === "favorites" ? "favorites" : "all";
+        favorites = Array.isArray(state.favorites) ? state.favorites : [];
+      } catch {}
+    }
+
+    materialSelect.addEventListener("change", async (e) => {
+      const index = Number(e.target.value);
+      await loadMaterialByIndex(index, false);
+    });
+
+    playBtn.addEventListener("click", playCurrentSegment);
+    replayBtn.addEventListener("click", playCurrentSegment);
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        stopAllPlayback(false);
+        wasStoppedManually = false;
+        updateView();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < data.segments.length - 1) {
+        currentIndex += 1;
+        stopAllPlayback(false);
+        wasStoppedManually = false;
+        updateView();
+      }
+    });
+
+    toggleEnglishBtn.addEventListener("click", () => {
+      showEnglish = !showEnglish;
+      updateView();
+    });
+
+    toggleChineseBtn.addEventListener("click", () => {
+      showChinese = !showChinese;
+      updateView();
+    });
+
+    favoriteBtn.addEventListener("click", toggleFavorite);
+
+    speedBtn.addEventListener("click", () => {
+      speedIndex = (speedIndex + 1) % SPEEDS.length;
+      updateView();
+    });
+
+    stopBtn.addEventListener("click", () => {
+      stopAllPlayback(true);
+    });
+
+    translateBtn.addEventListener("click", translateAllSegments);
+
+    playAllBtn.addEventListener("click", () => {
+      if (isPlayingAll) return;
+      playAllFromCurrent();
+    });
+
+    resumeBtn.addEventListener("click", () => {
+      resumePlayback();
+    });
+
+    showAllBtn.addEventListener("click", () => {
+      listMode = "all";
+      updateView();
+    });
+
+    showFavoritesBtn.addEventListener("click", () => {
+      listMode = "favorites";
+      updateView();
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      loadVoices();
+    }
+
+    updateView();
+    loadMaterials();
+
+    window.addEventListener("beforeunload", () => {
+      stopAllPlayback(false);
+      saveCurrentState();
+    });
+  </script>
+</body>
+</html>
